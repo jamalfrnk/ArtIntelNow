@@ -1,11 +1,11 @@
 /**
  * ArtIntelNow — Landing Page + API Server
  *
- * Serves static files and handles lead capture. Replaces serve.mjs.
- *
- * Environment variables (set in Replit Secrets):
- *   PORT                  — port to bind (Replit sets this automatically)
- *   ADMIN_LEADS_PASSWORD  — password for /admin/leads (default: changeme — change before deploying)
+ * Required environment variables — set ALL of these in Replit Secrets:
+ *   PORT                  — port to bind (Replit injects this automatically)
+ *   ADMIN_LEADS_PASSWORD  — password for /admin/leads  (HTTP Basic Auth)
+ *   IP_HASH_SALT          — random secret used when hashing visitor IPs
+ *                           Generate one with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
  */
 
 import express from 'express';
@@ -18,15 +18,26 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
-// ── Admin password ─────────────────────────────────────────────────────────────
-// Set ADMIN_LEADS_PASSWORD in Replit Secrets before deploying.
-const ADMIN_PASSWORD = process.env.ADMIN_LEADS_PASSWORD || 'changeme';
+// ── Required env vars — fail fast with a clear message if any are missing ──────
+function requireEnv(name) {
+  const val = process.env[name];
+  if (!val) {
+    console.error(`\n❌  Missing required environment variable: ${name}`);
+    console.error(`    Set it in Replit Secrets then restart the server.`);
+    console.error(`    See the README for instructions.\n`);
+    process.exit(1);
+  }
+  return val;
+}
+
+const ADMIN_PASSWORD = requireEnv('ADMIN_LEADS_PASSWORD');
+const IP_HASH_SALT   = requireEnv('IP_HASH_SALT');
 
 // ── Lead storage (JSON file) ───────────────────────────────────────────────────
 const DATA_DIR   = join(__dirname, 'data');
 const LEADS_FILE = join(DATA_DIR, 'leads.json');
 
-if (!existsSync(DATA_DIR))  mkdirSync(DATA_DIR, { recursive: true });
+if (!existsSync(DATA_DIR))   mkdirSync(DATA_DIR, { recursive: true });
 if (!existsSync(LEADS_FILE)) writeFileSync(LEADS_FILE, '[]', 'utf8');
 
 function readLeads() {
@@ -40,8 +51,7 @@ function appendLead(lead) {
   writeFileSync(LEADS_FILE, JSON.stringify(leads, null, 2), 'utf8');
 }
 
-// Returns true if the same email was already saved within the last 24 h.
-// Duplicate submissions still return 200 so we don't leak what emails exist.
+// Silent 200 for duplicates — do not reveal which emails are registered.
 function isDuplicateWithin24h(email) {
   const cutoff = Date.now() - 24 * 60 * 60 * 1000;
   return readLeads().some(
@@ -51,9 +61,9 @@ function isDuplicateWithin24h(email) {
 }
 
 // ── Rate limiting (in-memory; resets on server restart) ───────────────────────
-const rateLimitMap = new Map();
-const RATE_WINDOW_MS = 15 * 60 * 1000; // 15 min window
-const RATE_MAX       = 5;               // max submissions per window per IP
+const rateLimitMap   = new Map();
+const RATE_WINDOW_MS = 15 * 60 * 1000; // 15-min window
+const RATE_MAX       = 5;              // max submissions per window per IP
 
 function checkRateLimit(ip) {
   const now  = Date.now();
@@ -76,13 +86,13 @@ function sanitize(val, maxLen = 200) {
 }
 
 function validateBody(body) {
-  const errors      = [];
-  const firstName   = sanitize(body.firstName,   60);
-  const lastName    = sanitize(body.lastName,    60);
-  const email       = sanitize(body.email,       254);
-  const phone       = sanitize(body.phone,        30);
-  const businessName= sanitize(body.businessName,120);
-  const painPoint   = sanitize(body.painPoint,   500);
+  const errors       = [];
+  const firstName    = sanitize(body.firstName,    60);
+  const lastName     = sanitize(body.lastName,     60);
+  const email        = sanitize(body.email,        254);
+  const phone        = sanitize(body.phone,         30);
+  const businessName = sanitize(body.businessName, 120);
+  const painPoint    = sanitize(body.painPoint,    500);
   const consentAccepted = body.consentAccepted === true || body.consentAccepted === 'true';
 
   if (!firstName)
@@ -112,9 +122,9 @@ function validateBody(body) {
   return { errors, data: { firstName, lastName, email, phone, businessName, painPoint, consentAccepted } };
 }
 
-// Hash IP so we store no raw PII in the leads file.
+// Hash visitor IP with the env-controlled salt — not reversible without the secret.
 function hashIp(ip) {
-  return createHash('sha256').update(ip + 'ain-2025').digest('hex').slice(0, 16);
+  return createHash('sha256').update(ip + IP_HASH_SALT).digest('hex').slice(0, 16);
 }
 
 // HTML-escape for admin view output.
@@ -124,30 +134,58 @@ function esc(str) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+// ── Origin / Referer guard ─────────────────────────────────────────────────────
+// Blocks cross-origin POST /api/leads if the browser sends an Origin header
+// that does not match this server's own host (stops third-party form spam).
+// Requests with no Origin header (curl, health checks, server-to-server) are
+// allowed so local testing and the /health endpoint keep working.
+function isOriginAllowed(req) {
+  const origin = (req.headers.origin || '').trim();
+  if (!origin) return true; // no Origin header — allow
+  try {
+    return new URL(origin).host === req.headers.host;
+  } catch {
+    return false; // malformed Origin value — reject
+  }
+}
+
 // ── Express app ────────────────────────────────────────────────────────────────
 const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '24kb' }));
 app.use(express.urlencoded({ extended: true, limit: '24kb' }));
 
-// Serve everything under landing-page/ as static (index.html, assets/, public/)
-app.use(express.static(__dirname));
+// ── Block /data before any static middleware ───────────────────────────────────
+// Prevents direct HTTP access to data/leads.json even if static serving is
+// ever widened accidentally.
+app.use('/data', (_req, res) => {
+  res.status(403).json({ error: 'Forbidden' });
+});
+
+// ── Targeted static file serving ───────────────────────────────────────────────
+// Does NOT serve __dirname wholesale — only the three explicit paths below.
+// index: false prevents Express from auto-serving directory listings.
+app.get('/', (_req, res) => res.sendFile(join(__dirname, 'index.html')));
+app.use('/assets', express.static(join(__dirname, 'assets'), { index: false }));
+app.use('/public', express.static(join(__dirname, 'public'), { index: false }));
 
 // ── GET /health ────────────────────────────────────────────────────────────────
-// Useful for verifying the Express server (not serve.mjs) is actually running.
 app.get('/health', (_req, res) => {
   res.json({
-    status: 'ok',
-    server: 'server.mjs',
-    port: PORT,
+    status:    'ok',
+    server:    'server.mjs',
+    port:      PORT,
     leadCount: readLeads().length,
-    adminPasswordSet: process.env.ADMIN_LEADS_PASSWORD ? true : false,
-    ts: new Date().toISOString(),
+    ts:        new Date().toISOString(),
   });
 });
 
 // ── POST /api/leads ────────────────────────────────────────────────────────────
 app.post('/api/leads', (req, res) => {
+  if (!isOriginAllowed(req)) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim()
     || req.socket?.remoteAddress
     || 'unknown';
@@ -162,24 +200,23 @@ app.post('/api/leads', (req, res) => {
   }
 
   if (isDuplicateWithin24h(data.email)) {
-    // Return success silently — do not reveal whether the email is registered.
     return res.status(200).json({ success: true });
   }
 
   const lead = {
-    id:                `${Date.now()}-${randomBytes(3).toString('hex')}`,
-    firstName:         data.firstName,
-    lastName:          data.lastName,
-    email:             data.email,
-    phone:             data.phone    || null,
-    businessName:      data.businessName || null,
-    painPoint:         data.painPoint,
-    consentAccepted:   true,
-    sourcePage:        'ai_operator_framework_landing',
+    id:                 `${Date.now()}-${randomBytes(3).toString('hex')}`,
+    firstName:          data.firstName,
+    lastName:           data.lastName,
+    email:              data.email,
+    phone:              data.phone        || null,
+    businessName:       data.businessName || null,
+    painPoint:          data.painPoint,
+    consentAccepted:    true,
+    sourcePage:         'ai_operator_framework_landing',
     pdfLibraryUnlocked: true,
-    createdAt:         new Date().toISOString(),
-    userAgent:         String(req.headers['user-agent'] || '').slice(0, 200),
-    ipHash:            hashIp(ip),
+    createdAt:          new Date().toISOString(),
+    userAgent:          String(req.headers['user-agent'] || '').slice(0, 200),
+    ipHash:             hashIp(ip),
   };
 
   try {
@@ -255,18 +292,15 @@ app.get('/admin/leads', adminAuth, (_req, res) => {
 <body>
   <h1>ArtIntelNow — Lead Manager</h1>
   <p class="sub">AI Operator Framework · Protected admin view</p>
-
   <div class="stats">
     <div class="stat"><div class="stat-n">${leads.length}</div><div class="stat-l">Total leads</div></div>
     <div class="stat"><div class="stat-n">${last24h}</div><div class="stat-l">Last 24 h</div></div>
     <div class="stat"><div class="stat-n">${last7d}</div><div class="stat-l">Last 7 days</div></div>
   </div>
-
   <div class="actions">
     <a class="btn" href="/admin/leads/export.csv">⬇ Export CSV</a>
     <button class="btn" onclick="location.reload()">↺ Refresh</button>
   </div>
-
   <div class="overflow-x">
     ${leads.length === 0
       ? '<p class="empty">No leads yet.</p>'
@@ -300,7 +334,4 @@ app.listen(PORT, HOST, () => {
   console.log(`\nArtIntelNow · server.mjs running at http://localhost:${PORT}`);
   console.log(`Health check: http://localhost:${PORT}/health`);
   console.log(`Admin view:   http://localhost:${PORT}/admin/leads`);
-  if (!process.env.ADMIN_LEADS_PASSWORD) {
-    console.warn(`\n⚠ ADMIN_LEADS_PASSWORD not set — using default "changeme". Set it in Replit Secrets.\n`);
-  }
 });
