@@ -1,4 +1,4 @@
-run = "node serve.mjs"
+run = "node server.mjs"
 entrypoint = "index.html"
 modules = ["nodejs-20"]
 
@@ -6,7 +6,7 @@ modules = ["nodejs-20"]
 channel = "stable-24_05"
 
 [deployment]
-run = ["node", "serve.mjs"]
+run = ["node", "server.mjs"]
 deploymentTarget = "autoscale"
 
 [[ports]]

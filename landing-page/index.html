@@ -671,99 +671,43 @@
           <div class="glass-strong rounded-3xl p-6 sm:p-9 shadow-panel">
 
             <!-- ===== FORM ===== -->
-            <form id="leadForm" novalidate class="space-y-6">
-              <!-- Required group -->
+            <form id="leadForm" novalidate class="space-y-5">
+
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label for="firstName" class="lbl block mb-1.5">First name <span class="req">*</span></label>
                   <input id="firstName" name="firstName" type="text" autocomplete="given-name" required class="field" placeholder="Jordan" />
-                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta"></p>
+                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta" role="alert"></p>
                 </div>
                 <div>
                   <label for="lastName" class="lbl block mb-1.5">Last name <span class="req">*</span></label>
                   <input id="lastName" name="lastName" type="text" autocomplete="family-name" required class="field" placeholder="Rivera" />
-                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta"></p>
+                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta" role="alert"></p>
                 </div>
               </div>
 
               <div>
                 <label for="email" class="lbl block mb-1.5">Email address <span class="req">*</span></label>
                 <input id="email" name="email" type="email" autocomplete="email" required class="field" placeholder="you@company.com" />
-                <p class="err hidden mt-1.5 text-[12.5px] text-magenta"></p>
+                <p class="err hidden mt-1.5 text-[12.5px] text-magenta" role="alert"></p>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="role" class="lbl block mb-1.5">Primary role or business type <span class="req">*</span></label>
-                  <select id="role" name="role" required class="field">
-                    <option value="" disabled selected hidden>Select one…</option>
-                    <option>Founder</option>
-                    <option>Creator</option>
-                    <option>Consultant</option>
-                    <option>Service Business Owner</option>
-                    <option>Agency Owner</option>
-                    <option>Operator</option>
-                    <option>Student</option>
-                    <option>Other</option>
-                  </select>
-                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta"></p>
+                  <label for="phone" class="lbl block mb-1.5">Phone number <span class="text-white/35 font-normal">(optional)</span></label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" class="field" placeholder="+1 (555) 000-0000" />
+                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta" role="alert"></p>
                 </div>
                 <div>
-                  <label for="bottleneck" class="lbl block mb-1.5">Biggest operations bottleneck <span class="req">*</span></label>
-                  <select id="bottleneck" name="bottleneck" required class="field">
-                    <option value="" disabled selected hidden>Select one…</option>
-                    <option>Lead capture</option>
-                    <option>Follow up</option>
-                    <option>CRM organization</option>
-                    <option>Content production</option>
-                    <option>Client onboarding</option>
-                    <option>Payment workflows</option>
-                    <option>Reporting and dashboards</option>
-                    <option>Customer support</option>
-                    <option>I am not sure yet</option>
-                  </select>
-                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta"></p>
-                </div>
-              </div>
-
-              <!-- Optional divider -->
-              <div class="flex items-center gap-3 pt-1">
-                <span class="h-px flex-1 bg-white/10"></span>
-                <span class="text-[11.5px] uppercase tracking-wider text-white/35">Optional · helps me tailor it</span>
-                <span class="h-px flex-1 bg-white/10"></span>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="company" class="lbl block mb-1.5">Company or project name</label>
-                  <input id="company" name="company" type="text" autocomplete="organization" class="field" placeholder="Optional" />
-                </div>
-                <div>
-                  <label for="website" class="lbl block mb-1.5">Website or social link</label>
-                  <input id="website" name="website" type="url" autocomplete="url" class="field" placeholder="https:// or @handle" />
-                </div>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="phone" class="lbl block mb-1.5">Phone number</label>
-                  <input id="phone" name="phone" type="tel" autocomplete="tel" class="field" placeholder="Optional" />
-                </div>
-                <div>
-                  <label for="timeline" class="lbl block mb-1.5">Timeline</label>
-                  <select id="timeline" name="timeline" class="field">
-                    <option value="" disabled selected hidden>When are you building?</option>
-                    <option>Immediately</option>
-                    <option>This month</option>
-                    <option>This quarter</option>
-                    <option>Just researching</option>
-                  </select>
+                  <label for="businessName" class="lbl block mb-1.5">Business or project name <span class="text-white/35 font-normal">(optional)</span></label>
+                  <input id="businessName" name="businessName" type="text" autocomplete="organization" class="field" placeholder="Acme Co." />
                 </div>
               </div>
 
               <div>
-                <label for="automationGoal" class="lbl block mb-1.5">What do you want to automate first?</label>
-                <textarea id="automationGoal" name="automationGoal" rows="2" class="field resize-none" placeholder="e.g. Capture leads from my YouTube link and follow up automatically"></textarea>
+                <label for="painPoint" class="lbl block mb-1.5">Main automation interest or pain point <span class="req">*</span></label>
+                <textarea id="painPoint" name="painPoint" rows="3" required class="field resize-none" placeholder="e.g. I spend hours manually following up with leads and nothing is tracked in one place."></textarea>
+                <p class="err hidden mt-1.5 text-[12.5px] text-magenta" role="alert"></p>
               </div>
 
               <!-- Consent -->
@@ -773,7 +717,10 @@
                   I agree to receive the AI Operator Framework artifact and helpful follow-up resources by email. <span class="req">*</span>
                 </label>
               </div>
-              <p class="err hidden -mt-3 text-[12.5px] text-magenta" data-for="consent"></p>
+              <p class="consent-err err hidden -mt-3 text-[12.5px] text-magenta" role="alert"></p>
+
+              <!-- Form-level error banner -->
+              <div id="formError" class="hidden rounded-xl p-3.5 text-[13.5px] text-magenta" style="background:rgba(255,45,155,.08);border:1px solid rgba(255,45,155,.25)" role="alert"></div>
 
               <!-- Submit -->
               <button type="submit" id="submitBtn" class="btn-primary w-full py-4 text-base flex items-center justify-center gap-2">
@@ -786,18 +733,6 @@
                 Your details are never sold. Unsubscribe anytime.
               </p>
             </form>
-
-            <!-- ===== SUCCESS STATE ===== -->
-            <div id="successState" class="hidden text-center py-6" role="status" aria-live="polite">
-              <div class="mx-auto h-16 w-16 rounded-2xl grid place-content-center shadow-glow-cyan" style="background:linear-gradient(135deg, rgba(34,211,238,.18), rgba(139,92,246,.18)); border:1px solid rgba(34,211,238,.4)">
-                <svg class="h-8 w-8 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <h3 class="mt-5 font-display font-bold text-2xl">Your framework request was received.</h3>
-              <p class="mt-3 text-white/60 leading-relaxed max-w-md mx-auto">
-                Check your email for the artifact and next steps. While you're here — start with one workflow, add one agent, connect one tool.
-              </p>
-              <a href="#framework" class="btn-ghost inline-block mt-6 px-6 py-3 text-sm">Revisit the framework</a>
-            </div>
 
           </div>
         </div>
@@ -838,6 +773,94 @@
   </main>
 
   <!-- ============================================================= -->
+  <!-- PDF LIBRARY MODAL                                             -->
+  <!-- Triggered on successful form submission. Resets on page reload.-->
+  <!-- ============================================================= -->
+  <div id="pdfModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+       role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+    <!-- Backdrop -->
+    <div id="modalBackdrop" class="absolute inset-0 bg-ink-900/85 backdrop-blur-sm" aria-hidden="true"></div>
+
+    <!-- Panel -->
+    <div class="relative z-10 w-full max-w-xl mx-auto" style="max-height:90vh;overflow-y:auto">
+      <div class="glass-strong rounded-3xl shadow-panel overflow-hidden relative">
+
+        <!-- Glow blobs -->
+        <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-cyan/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute -bottom-8 -left-8 h-36 w-36 rounded-full bg-violet/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Header -->
+        <div class="relative p-6 sm:p-8 pb-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="h-11 w-11 rounded-xl grid place-content-center mb-4" style="background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(139,92,246,.18));border:1px solid rgba(34,211,238,.35)">
+                <svg class="h-5 w-5 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="11" width="16" height="11" rx="2"/><circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <h2 id="modal-title" class="font-display font-bold text-[1.55rem] sm:text-[1.7rem] tracking-tightest leading-tight">Your AI Resource Library<br/>is Unlocked.</h2>
+              <p class="mt-2 text-[14.5px] text-white/55">Download your free resources below.</p>
+            </div>
+            <button id="closeModal" aria-label="Close resource library"
+              class="flex-shrink-0 h-9 w-9 rounded-xl grid place-content-center text-white/45 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50"
+              style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hairline -->
+        <div class="h-px mx-6 sm:mx-8 hairline-gradient opacity-40" aria-hidden="true"></div>
+
+        <!-- PDF Cards -->
+        <div class="p-6 sm:p-8 pt-5 space-y-4">
+
+          <!-- PDF 1 — AI Operator Framework -->
+          <!-- TODO: Replace placeholder with real file at landing-page/public/pdfs/ai-operator-framework.pdf -->
+          <div class="glass rounded-2xl p-4 sm:p-5 flex items-center gap-4 lift" style="border-color:rgba(255,138,61,.25)">
+            <div class="flex-shrink-0 h-12 w-10 rounded-lg grid place-content-center text-[10px] font-bold tracking-wider text-gold" style="background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.3)" aria-hidden="true">PDF</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-display font-semibold text-[15px] leading-snug">AI Operator Framework</h3>
+              <p class="text-[12.5px] text-white/50 mt-0.5 leading-snug">The full Workflows → Agents → Tools operating model for your business.</p>
+            </div>
+            <a href="/public/pdfs/ai-operator-framework.pdf" download="AI-Operator-Framework.pdf"
+               class="flex-shrink-0 btn-ghost text-[13px] px-4 py-2 whitespace-nowrap"
+               aria-label="Download AI Operator Framework PDF">Download</a>
+          </div>
+
+          <!-- PDF 2 — AI Prompt Starter Kit -->
+          <!-- TODO: Replace placeholder with real file at landing-page/public/pdfs/ai-prompt-starter-kit.pdf -->
+          <div class="glass rounded-2xl p-4 sm:p-5 flex items-center gap-4 lift" style="border-color:rgba(139,92,246,.25)">
+            <div class="flex-shrink-0 h-12 w-10 rounded-lg grid place-content-center text-[10px] font-bold tracking-wider text-violet" style="background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3)" aria-hidden="true">PDF</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-display font-semibold text-[15px] leading-snug">AI Prompt Starter Kit</h3>
+              <p class="text-[12.5px] text-white/50 mt-0.5 leading-snug">Ready-to-use prompts for lead capture, follow-up, CRM entry, and content workflows.</p>
+            </div>
+            <a href="/public/pdfs/ai-prompt-starter-kit.pdf" download="AI-Prompt-Starter-Kit.pdf"
+               class="flex-shrink-0 btn-ghost text-[13px] px-4 py-2 whitespace-nowrap"
+               aria-label="Download AI Prompt Starter Kit PDF">Download</a>
+          </div>
+
+          <!-- PDF 3 — Small Business Automation Guide -->
+          <!-- TODO: Replace placeholder with real file at landing-page/public/pdfs/small-business-automation-guide.pdf -->
+          <div class="glass rounded-2xl p-4 sm:p-5 flex items-center gap-4 lift" style="border-color:rgba(34,211,238,.25)">
+            <div class="flex-shrink-0 h-12 w-10 rounded-lg grid place-content-center text-[10px] font-bold tracking-wider text-cyan" style="background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.3)" aria-hidden="true">PDF</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-display font-semibold text-[15px] leading-snug">Small Business Automation Guide</h3>
+              <p class="text-[12.5px] text-white/50 mt-0.5 leading-snug">Step-by-step system for connecting your first AI loop from lead to payment.</p>
+            </div>
+            <a href="/public/pdfs/small-business-automation-guide.pdf" download="Small-Business-Automation-Guide.pdf"
+               class="flex-shrink-0 btn-ghost text-[13px] px-4 py-2 whitespace-nowrap"
+               aria-label="Download Small Business Automation Guide PDF">Download</a>
+          </div>
+
+          <p class="text-center text-[12px] text-white/35 pt-1">Files download directly to your device. No account required.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
   <!-- FOOTER -->
   <!-- ============================================================= -->
   <footer class="border-t border-white/8 bg-ink-900">
@@ -864,7 +887,7 @@
       // ---- Footer year ----
       document.getElementById('year').textContent = new Date().getFullYear();
 
-      // ---- Scroll reveal (IntersectionObserver) ----
+      // ---- Scroll reveal ----
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var reveals = document.querySelectorAll('.reveal');
       if (reduceMotion || !('IntersectionObserver' in window)) {
@@ -879,133 +902,191 @@
       }
 
       // =========================================================
+      // PDF MODAL
+      // =========================================================
+      var pdfModal       = document.getElementById('pdfModal');
+      var modalBackdrop  = document.getElementById('modalBackdrop');
+      var closeModalBtn  = document.getElementById('closeModal');
+      var lastFocusedEl  = null;
+
+      function openModal() {
+        lastFocusedEl = document.activeElement;
+        pdfModal.classList.remove('hidden');
+        pdfModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function () { if (closeModalBtn) closeModalBtn.focus(); }, 60);
+      }
+
+      function closeModal() {
+        pdfModal.classList.add('hidden');
+        pdfModal.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (lastFocusedEl) lastFocusedEl.focus();
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', closeModal);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !pdfModal.classList.contains('hidden')) closeModal();
+      });
+
+      // =========================================================
       // LEAD FORM
       // =========================================================
-      // ⚠️ Replace this placeholder with your real endpoint to go live.
-      //    Works with: Zapier webhook, Google Apps Script webhook, Formspree,
-      //    Netlify Forms, a custom API route, or a CRM webhook.
-      //    Example (Zapier): 'https://hooks.zapier.com/hooks/catch/xxx/yyy/'
-      var FORM_ENDPOINT = 'FORM_ENDPOINT_HERE';
-
-      var form = document.getElementById('leadForm');
-      var successState = document.getElementById('successState');
-      var submitBtn = document.getElementById('submitBtn');
-      var btnLabel = submitBtn.querySelector('.btn-label');
+      var form       = document.getElementById('leadForm');
+      var submitBtn  = document.getElementById('submitBtn');
+      var btnLabel   = submitBtn.querySelector('.btn-label');
       var btnSpinner = submitBtn.querySelector('.btn-spinner');
+      var formError  = document.getElementById('formError');
 
-      function showError(input, message) {
-        var err;
-        if (input.id === 'consent') {
-          err = document.querySelector('.err[data-for="consent"]');
-        } else {
-          err = input.parentElement.querySelector('.err');
-        }
-        if (err) { err.textContent = message; err.classList.remove('hidden'); }
-        input.setAttribute('aria-invalid', 'true');
+      // Client-side rules mirror server-side exactly.
+      var NAME_RE  = /^[A-Za-zÀ-ÖØ-öø-ÿ\s'\-]+$/;
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      var PHONE_RE = /^[\d\s()+\-]+$/;
+
+      function showFieldErr(id, msg) {
+        var el  = document.getElementById(id);
+        var err = id === 'consent'
+          ? document.querySelector('.consent-err')
+          : (el && el.parentElement.querySelector('.err'));
+        if (err)  { err.textContent = msg; err.classList.remove('hidden'); }
+        if (el)   el.setAttribute('aria-invalid', 'true');
       }
-      function clearError(input) {
-        var err;
-        if (input.id === 'consent') {
-          err = document.querySelector('.err[data-for="consent"]');
-        } else {
-          err = input.parentElement.querySelector('.err');
-        }
+
+      function clearFieldErr(el) {
+        var err = el.id === 'consent'
+          ? document.querySelector('.consent-err')
+          : el.parentElement.querySelector('.err');
         if (err) { err.classList.add('hidden'); err.textContent = ''; }
-        input.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-invalid');
+      }
+
+      function showFormErr(msg) {
+        formError.textContent = msg;
+        formError.classList.remove('hidden');
+        formError.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      }
+
+      function clearFormErr() {
+        formError.classList.add('hidden');
+        formError.textContent = '';
       }
 
       function validate() {
         var ok = true;
-        var firstInvalid = null;
+        var firstBad = null;
 
-        // Required text/select fields
-        ['firstName', 'lastName', 'role', 'bottleneck'].forEach(function (id) {
+        function check(id, testFn, msg) {
           var el = document.getElementById(id);
-          if (!el.value.trim()) { showError(el, 'This field is required.'); ok = false; firstInvalid = firstInvalid || el; }
-          else clearError(el);
-        });
+          if (!testFn(el.value.trim())) {
+            showFieldErr(id, msg);
+            ok = false;
+            firstBad = firstBad || el;
+          } else {
+            clearFieldErr(el);
+          }
+        }
 
-        // Email
-        var email = document.getElementById('email');
-        var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!email.value.trim()) { showError(email, 'Email address is required.'); ok = false; firstInvalid = firstInvalid || email; }
-        else if (!emailRe.test(email.value.trim())) { showError(email, 'Please enter a valid email address.'); ok = false; firstInvalid = firstInvalid || email; }
-        else clearError(email);
+        check('firstName',
+          function (v) { return v.length > 0 && NAME_RE.test(v) && v.length <= 60; },
+          'Enter a valid first name (letters, spaces, apostrophes, hyphens only).'
+        );
+        check('lastName',
+          function (v) { return v.length > 0 && NAME_RE.test(v) && v.length <= 60; },
+          'Enter a valid last name (letters, spaces, apostrophes, hyphens only).'
+        );
+        check('email',
+          function (v) { return EMAIL_RE.test(v); },
+          'Please enter a valid email address.'
+        );
 
-        // Consent
-        var consent = document.getElementById('consent');
-        if (!consent.checked) { showError(consent, 'Please confirm so I can send you the artifact.'); ok = false; firstInvalid = firstInvalid || consent; }
-        else clearError(consent);
+        // Phone is optional — validate format only when filled.
+        var phoneEl  = document.getElementById('phone');
+        var phoneVal = phoneEl.value.trim();
+        if (phoneVal && !PHONE_RE.test(phoneVal)) {
+          showFieldErr('phone', 'Phone may only contain digits, spaces, +, (, ), and hyphens.');
+          ok = false;
+          firstBad = firstBad || phoneEl;
+        } else {
+          clearFieldErr(phoneEl);
+        }
 
-        if (firstInvalid) { firstInvalid.focus(); }
+        check('painPoint',
+          function (v) { return v.length > 0; },
+          'Please describe your main automation interest or pain point.'
+        );
+
+        var consentEl = document.getElementById('consent');
+        if (!consentEl.checked) {
+          showFieldErr('consent', 'Please accept the consent checkbox to continue.');
+          ok = false;
+          firstBad = firstBad || consentEl;
+        } else {
+          clearFieldErr(consentEl);
+        }
+
+        if (firstBad) firstBad.focus();
         return ok;
       }
 
-      // Clear errors as the user fixes fields
+      // Live-clear errors as the user types or changes fields.
       form.addEventListener('input', function (e) {
-        if (e.target.matches('input, select, textarea')) clearError(e.target);
+        if (e.target.matches('input, textarea')) clearFieldErr(e.target);
+        clearFormErr();
       });
       form.addEventListener('change', function (e) {
-        if (e.target.id === 'consent' && e.target.checked) clearError(e.target);
+        if (e.target.id === 'consent') clearFieldErr(e.target);
       });
 
       form.addEventListener('submit', function (e) {
-        e.preventDefault(); // prevent default for now — see FORM_ENDPOINT above
+        e.preventDefault();
+        clearFormErr();
         if (!validate()) return;
 
-        // ---- Build the lead payload ----
-        var payload = {
-          firstName: document.getElementById('firstName').value.trim(),
-          lastName: document.getElementById('lastName').value.trim(),
-          email: document.getElementById('email').value.trim(),
-          role: document.getElementById('role').value,
-          bottleneck: document.getElementById('bottleneck').value,
-          company: document.getElementById('company').value.trim(),
-          website: document.getElementById('website').value.trim(),
-          phone: document.getElementById('phone').value.trim(),
-          automationGoal: document.getElementById('automationGoal').value.trim(),
-          timeline: document.getElementById('timeline').value,
-          consent: document.getElementById('consent').checked,
-          source: 'youtube_ai_operator_framework_video',
-          submittedAt: new Date().toISOString()
-        };
-
-        // DEV ONLY — remove or disable this console log in production.
-        console.log('[Lead payload]', payload);
-
         submitBtn.disabled = true;
-        btnLabel.textContent = 'Sending…';
+        btnLabel.textContent = 'Unlocking…';
         btnSpinner.classList.remove('hidden');
 
-        function showSuccess() {
-          form.classList.add('hidden');
-          successState.classList.remove('hidden');
-          successState.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-        }
+        var payload = {
+          firstName:       document.getElementById('firstName').value.trim(),
+          lastName:        document.getElementById('lastName').value.trim(),
+          email:           document.getElementById('email').value.trim(),
+          phone:           document.getElementById('phone').value.trim(),
+          businessName:    document.getElementById('businessName').value.trim(),
+          painPoint:       document.getElementById('painPoint').value.trim(),
+          consentAccepted: document.getElementById('consent').checked,
+        };
 
-        // If no endpoint configured yet, simulate success so the UX is testable.
-        if (!FORM_ENDPOINT || FORM_ENDPOINT === 'FORM_ENDPOINT_HERE') {
-          setTimeout(showSuccess, 650);
-          return;
-        }
-
-        // ---- Real submission ----
-        fetch(FORM_ENDPOINT, {
-          method: 'POST',
+        fetch('/api/leads', {
+          method:  'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body:    JSON.stringify(payload),
         })
         .then(function (res) {
-          if (!res.ok) throw new Error('Request failed: ' + res.status);
-          showSuccess();
+          return res.json().then(function (data) {
+            return { ok: res.ok, status: res.status, data: data };
+          });
         })
-        .catch(function (err) {
-          console.error('[Lead submit error]', err);
+        .then(function (result) {
           submitBtn.disabled = false;
           btnLabel.textContent = 'Send me the Framework';
           btnSpinner.classList.add('hidden');
-          var email = document.getElementById('email');
-          showError(email, 'Something went wrong. Please try again in a moment.');
+
+          if (result.ok && result.data.success) {
+            openModal();
+          } else if (result.status === 400 && result.data.errors && result.data.errors.length) {
+            showFormErr(result.data.errors[0]);
+          } else if (result.status === 429) {
+            showFormErr(result.data.error || 'Too many submissions. Please try again in a few minutes.');
+          } else {
+            showFormErr(result.data.error || 'Something went wrong. Please try again.');
+          }
+        })
+        .catch(function () {
+          submitBtn.disabled = false;
+          btnLabel.textContent = 'Send me the Framework';
+          btnSpinner.classList.add('hidden');
+          showFormErr('Unable to connect. Please check your connection and try again.');
         });
       });
     })();
