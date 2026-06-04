@@ -128,9 +128,23 @@ function esc(str) {
 const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '24kb' }));
+app.use(express.urlencoded({ extended: true, limit: '24kb' }));
 
 // Serve everything under landing-page/ as static (index.html, assets/, public/)
 app.use(express.static(__dirname));
+
+// ── GET /health ────────────────────────────────────────────────────────────────
+// Useful for verifying the Express server (not serve.mjs) is actually running.
+app.get('/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    server: 'server.mjs',
+    port: PORT,
+    leadCount: readLeads().length,
+    adminPasswordSet: process.env.ADMIN_LEADS_PASSWORD ? true : false,
+    ts: new Date().toISOString(),
+  });
+});
 
 // ── POST /api/leads ────────────────────────────────────────────────────────────
 app.post('/api/leads', (req, res) => {
@@ -283,6 +297,10 @@ app.get('/admin/leads/export.csv', adminAuth, (_req, res) => {
 
 // ── Start ──────────────────────────────────────────────────────────────────────
 app.listen(PORT, HOST, () => {
-  console.log(`ArtIntelNow · running at http://localhost:${PORT}`);
-  console.log(`Admin view:  http://localhost:${PORT}/admin/leads`);
+  console.log(`\nArtIntelNow · server.mjs running at http://localhost:${PORT}`);
+  console.log(`Health check: http://localhost:${PORT}/health`);
+  console.log(`Admin view:   http://localhost:${PORT}/admin/leads`);
+  if (!process.env.ADMIN_LEADS_PASSWORD) {
+    console.warn(`\n⚠ ADMIN_LEADS_PASSWORD not set — using default "changeme". Set it in Replit Secrets.\n`);
+  }
 });
