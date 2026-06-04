@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===================== SEO ===================== -->
+  <title>AI Operator Framework | Free Automation System Artifact</title>
+  <meta name="description" content="Download the AI Operator Framework and learn how to connect workflows, agents, and tools into a practical automation system for leads, CRM updates, follow ups, alerts, and revenue operations." />
+  <meta name="keywords" content="AI Operator Framework, AI automation, workflow automation, AI agents, business automation, lead generation systems, CRM automation, AI systems architecture" />
+  <meta name="author" content="Malcolm Frank — ArtIntelNow" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://artintelnow.com/" />
+
+  <!-- ===================== Open Graph ===================== -->
+  <meta property="og:title" content="AI Operator Framework | Free Automation System Artifact" />
+  <meta property="og:description" content="Stop using AI like a chatbox. Get the framework for connecting workflows, agents, and tools into a repeatable operating system for leads, follow ups, payments, and customer operations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://artintelnow.com/" />
+  <!-- Replace with a hosted 1200x630 share image when available -->
+  <meta property="og:image" content="assets/system-map.png" />
+  <meta property="og:image:alt" content="AI Operator Framework system map — Replit, Stripe, Zapier, Google Sheets, Telegram." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Operator Framework | Free Automation System Artifact" />
+  <meta name="twitter:description" content="Connect workflows, agents, and tools into one repeatable AI operating system." />
+  <meta name="twitter:image" content="assets/system-map.png" />
+
+  <meta name="theme-color" content="#05060A" />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+
+  <!-- ===================== Fonts ===================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ===================== Tailwind ===================== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              900: '#05060A', // base background
+              800: '#0A0C14', // elevated section
+              700: '#10131F', // floating card
+              600: '#161A29', // raised surface
+            },
+            gold:   { DEFAULT: '#FFB347', deep: '#FF8A3D' },
+            cyan:   { DEFAULT: '#22D3EE', deep: '#0EA5C4' },
+            violet: { DEFAULT: '#8B5CF6', deep: '#6D28D9' },
+            magenta:{ DEFAULT: '#FF2D9B', deep: '#C81E78' },
+          },
+          boxShadow: {
+            'glow-cyan':    '0 0 0 1px rgba(34,211,238,.18), 0 18px 50px -18px rgba(34,211,238,.45)',
+            'glow-gold':    '0 0 0 1px rgba(255,179,71,.20), 0 18px 50px -18px rgba(255,138,61,.45)',
+            'glow-violet':  '0 0 0 1px rgba(139,92,246,.20), 0 18px 50px -18px rgba(139,92,246,.45)',
+            'glow-magenta': '0 0 0 1px rgba(255,45,155,.18), 0 18px 50px -18px rgba(255,45,155,.42)',
+            'panel':        '0 1px 0 0 rgba(255,255,255,.05) inset, 0 30px 80px -32px rgba(0,0,0,.85)',
+          },
+          letterSpacing: { tightest: '-0.04em' },
+        }
+      }
+    }
+  </script>
+
+  <!-- ===================== Custom CSS tokens / depth / motion ===================== -->
+  <style>
+    :root {
+      --ease: cubic-bezier(.22,.61,.36,1);
+    }
+
+    body {
+      background-color: #05060A;
+      color: #E7E9F0;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Layered radial gradient atmosphere */
+    .bg-atmosphere {
+      background:
+        radial-gradient(900px 520px at 12% -8%, rgba(255,138,61,.16), transparent 60%),
+        radial-gradient(820px 520px at 92% 4%, rgba(34,211,238,.16), transparent 60%),
+        radial-gradient(1000px 700px at 50% 120%, rgba(139,92,246,.18), transparent 60%),
+        #05060A;
+    }
+
+    /* Subtle data-grid texture */
+    .grid-texture::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+      pointer-events: none;
+    }
+
+    /* Film grain overlay */
+    .grain::after {
+      content: "";
+      position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Glass panels */
+    .glass {
+      background: linear-gradient(180deg, rgba(22,26,41,.72), rgba(10,12,20,.66));
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .glass-strong {
+      background: linear-gradient(180deg, rgba(28,32,50,.86), rgba(10,12,20,.82));
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Brand gradient text — orange→magenta→violet→cyan */
+    .text-brand-gradient {
+      background: linear-gradient(100deg, #FFB347 0%, #FF2D9B 34%, #8B5CF6 64%, #22D3EE 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .hairline-gradient {
+      background: linear-gradient(90deg, transparent, rgba(255,179,71,.6), rgba(255,45,155,.6), rgba(34,211,238,.6), transparent);
+    }
+
+    /* Card hover lift (transform/opacity only) */
+    .lift { transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
+    .lift:hover { transform: translateY(-6px); }
+
+    /* Eyebrow chip */
+    .chip {
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+    }
+
+    /* Inputs */
+    .field {
+      width: 100%;
+      background: rgba(7,9,15,.7);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      color: #F2F4FA;
+      padding: 13px 15px;
+      font-size: 15px;
+      transition: border-color .25s var(--ease), box-shadow .25s var(--ease), background-color .25s var(--ease);
+      appearance: none;
+    }
+    .field::placeholder { color: #6B7180; }
+    .field:hover { border-color: rgba(255,255,255,.20); }
+    .field:focus-visible, .field:focus {
+      outline: none;
+      border-color: rgba(34,211,238,.65);
+      box-shadow: 0 0 0 4px rgba(34,211,238,.14);
+      background: rgba(10,13,22,.92);
+    }
+    select.field {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%238A90A2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      padding-right: 40px;
+    }
+    select.field option { background: #0A0C14; color: #F2F4FA; }
+
+    .lbl { font-size: 13px; font-weight: 600; color: #C3C7D4; letter-spacing: .01em; }
+    .req { color: #FF7AB8; }
+
+    /* Custom checkbox */
+    .check {
+      width: 20px; height: 20px; min-width: 20px; margin-top: 2px;
+      border-radius: 6px;
+      background: rgba(7,9,15,.7);
+      border: 1px solid rgba(255,255,255,.18);
+      appearance: none; cursor: pointer;
+      transition: background-color .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
+      display: grid; place-content: center;
+    }
+    .check:hover { border-color: rgba(34,211,238,.55); }
+    .check:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(34,211,238,.18); border-color: rgba(34,211,238,.7); }
+    .check:checked { background: linear-gradient(135deg, #22D3EE, #8B5CF6); border-color: transparent; }
+    .check:checked::after {
+      content: ""; width: 6px; height: 10px;
+      border: solid #05060A; border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg) translateY(-1px);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      position: relative;
+      background: linear-gradient(100deg, #FFB347, #FF2D9B 45%, #8B5CF6 80%);
+      color: #0A0712; font-weight: 700;
+      border-radius: 14px;
+      box-shadow: 0 10px 34px -10px rgba(255,45,155,.6), 0 0 0 1px rgba(255,255,255,.08) inset;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), filter .25s var(--ease);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: saturate(1.08) brightness(1.04); box-shadow: 0 16px 44px -10px rgba(255,45,155,.7); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(34,211,238,.30), 0 12px 34px -10px rgba(255,45,155,.6); }
+
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.02);
+      color: #E7E9F0; font-weight: 600; border-radius: 14px;
+      transition: transform .25s var(--ease), border-color .25s var(--ease), background-color .25s var(--ease);
+    }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: rgba(34,211,238,.5); background: rgba(34,211,238,.06); }
+    .btn-ghost:active { transform: translateY(0); }
+    .btn-ghost:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(34,211,238,.20); }
+
+    a.link-underline { position: relative; }
+    a.link-underline:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(34,211,238,.25); border-radius: 4px; }
+
+    /* Node diagram */
+    .node {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(24,28,44,.9), rgba(10,12,20,.85));
+    }
+    .node-dot { box-shadow: 0 0 0 4px rgba(255,255,255,.04), 0 0 18px 2px currentColor; }
+
+    /* Entrance animation (transform + opacity only) */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .float-slow { animation: floaty 6s ease-in-out infinite; }
+
+    @keyframes pulseGlow { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+    .pulse-glow { animation: pulseGlow 3.2s ease-in-out infinite; }
+
+    @keyframes dash { to { stroke-dashoffset: -24; } }
+    .flow-line { stroke-dasharray: 4 8; animation: dash 1.4s linear infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .float-slow, .pulse-glow, .flow-line { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Section rhythm */
+    .section { padding-top: clamp(64px, 9vw, 132px); padding-bottom: clamp(64px, 9vw, 132px); }
+  </style>
+</head>
+
+<body class="grain font-sans antialiased selection:bg-magenta/30 selection:text-white">
+
+  <!-- Skip link for accessibility -->
+  <a href="#lead-form" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-ink-900 focus:font-semibold">Skip to the form</a>
+
+  <!-- ============================================================= -->
+  <!-- HEADER -->
+  <!-- ============================================================= -->
+  <header class="fixed top-0 inset-x-0 z-40">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mt-3 sm:mt-4 glass rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between shadow-panel">
+        <a href="#top" class="flex items-center gap-3 link-underline" aria-label="ArtIntelNow home">
+          <img src="assets/logo.jpg" alt="" class="h-9 w-9 rounded-xl ring-1 ring-white/10 object-cover" />
+          <span class="hidden sm:block leading-tight">
+            <span class="block font-display font-semibold tracking-tightest text-[15px]">ArtIntelNow</span>
+            <span class="block text-[11px] text-white/45 tracking-wide">Artificial Intelligence Now</span>
+          </span>
+        </a>
+        <nav class="hidden md:flex items-center gap-7 text-sm text-white/60" aria-label="Section navigation">
+          <a href="#framework" class="hover:text-white transition-colors link-underline">Framework</a>
+          <a href="#artifact" class="hover:text-white transition-colors link-underline">What you get</a>
+          <a href="#use-case" class="hover:text-white transition-colors link-underline">Use case</a>
+          <a href="#who" class="hover:text-white transition-colors link-underline">Who it's for</a>
+        </nav>
+        <a href="#lead-form" class="btn-primary text-sm px-4 sm:px-5 py-2.5">Get the Framework</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================================================= -->
+    <!-- 1. HERO -->
+    <!-- ============================================================= -->
+    <section class="relative overflow-hidden bg-atmosphere grid-texture pt-32 sm:pt-40 pb-16 sm:pb-24">
+      <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-10 items-center">
+
+          <!-- Left: copy -->
+          <div class="reveal">
+            <div class="inline-flex items-center gap-2 chip rounded-full px-3.5 py-1.5 text-[12.5px] text-white/70">
+              <span class="h-1.5 w-1.5 rounded-full bg-cyan pulse-glow"></span>
+              Free artifact from the AI Operator Framework video
+            </div>
+
+            <h1 class="mt-6 font-display font-bold tracking-tightest leading-[1.02] text-[clamp(2.4rem,6.2vw,4.4rem)]">
+              Stop using AI like a<br class="hidden sm:block" />
+              <span class="text-brand-gradient">chatbox.</span>
+              Start building<br class="hidden sm:block" />
+              AI <span class="text-brand-gradient">operating systems.</span>
+            </h1>
+
+            <p class="mt-6 text-[17px] sm:text-lg leading-relaxed text-white/65 max-w-xl">
+              Download the AI Operator Framework and learn how to connect
+              <span class="text-white/90 font-medium">workflows, agents, and tools</span>
+              into one repeatable system for leads, follow ups, payments, CRM updates, alerts, and customer operations.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <a href="#lead-form" class="btn-primary text-base px-7 py-4 text-center">Get the Framework →</a>
+              <a href="#framework" class="btn-ghost text-base px-7 py-4 text-center">See how it works</a>
+            </div>
+
+            <!-- Trust microcopy -->
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-white/45">
+              <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg> No fluff — a real operating model</span>
+              <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg> Built for real businesses</span>
+              <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg> Free to download</span>
+            </div>
+          </div>
+
+          <!-- Right: premium system diagram -->
+          <div class="reveal">
+            <div class="relative">
+              <!-- glow blobs -->
+              <div class="absolute -inset-6 -z-10 opacity-70" aria-hidden="true">
+                <div class="absolute top-0 left-8 h-40 w-40 rounded-full bg-magenta/20 blur-3xl"></div>
+                <div class="absolute bottom-4 right-6 h-44 w-44 rounded-full bg-cyan/20 blur-3xl"></div>
+              </div>
+
+              <div class="glass-strong rounded-3xl p-5 sm:p-6 shadow-panel float-slow">
+                <div class="flex items-center justify-between mb-5">
+                  <div class="flex items-center gap-2 text-[12.5px] text-white/55">
+                    <span class="h-2 w-2 rounded-full bg-cyan node-dot text-cyan"></span>
+                    Live revenue loop
+                  </div>
+                  <span class="text-[11px] font-mono text-white/35">ai_operator.sys</span>
+                </div>
+
+                <!-- Flow nodes -->
+                <div class="space-y-3" role="img" aria-label="System flow: YouTube viewer to landing page to lead form to CRM to AI agent to automation tools to follow up to revenue loop.">
+                  <!-- Row 1 -->
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="node p-3.5 lift" style="border-color:rgba(255,138,61,.28)">
+                      <div class="flex items-center gap-2 text-gold"><span class="h-2 w-2 rounded-full bg-gold node-dot text-gold"></span><span class="text-[11px] uppercase tracking-wider text-white/45">Source</span></div>
+                      <p class="mt-2 text-sm font-semibold">YouTube viewer</p>
+                    </div>
+                    <div class="node p-3.5 lift" style="border-color:rgba(34,211,238,.28)">
+                      <div class="flex items-center gap-2 text-cyan"><span class="h-2 w-2 rounded-full bg-cyan node-dot text-cyan"></span><span class="text-[11px] uppercase tracking-wider text-white/45">Capture</span></div>
+                      <p class="mt-2 text-sm font-semibold">Landing + lead form</p>
+                    </div>
+                  </div>
+
+                  <!-- Connector -->
+                  <div class="flex justify-center" aria-hidden="true">
+                    <svg width="100%" height="22" viewBox="0 0 300 22" preserveAspectRatio="none" class="opacity-70">
+                      <line x1="75" y1="2" x2="75" y2="20" stroke="#22D3EE" stroke-width="1.5" class="flow-line"/>
+                      <line x1="225" y1="2" x2="225" y2="20" stroke="#8B5CF6" stroke-width="1.5" class="flow-line"/>
+                      <line x1="75" y1="20" x2="225" y2="20" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+
+                  <!-- Center hub -->
+                  <div class="node p-4 lift text-center" style="border-color:rgba(139,92,246,.35); background:linear-gradient(180deg, rgba(40,28,66,.85), rgba(14,12,24,.85))">
+                    <div class="inline-flex items-center gap-2 text-violet">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19" stroke-linecap="round"/></svg>
+                      <span class="text-[11px] uppercase tracking-wider text-white/45">AI agent layer</span>
+                    </div>
+                    <p class="mt-1.5 text-sm font-semibold">Interpret · route · decide · trigger</p>
+                  </div>
+
+                  <!-- Connector -->
+                  <div class="flex justify-center" aria-hidden="true">
+                    <svg width="100%" height="22" viewBox="0 0 300 22" preserveAspectRatio="none" class="opacity-70">
+                      <line x1="60" y1="2" x2="60" y2="20" stroke="#22D3EE" stroke-width="1.5" class="flow-line"/>
+                      <line x1="150" y1="2" x2="150" y2="20" stroke="#FFB347" stroke-width="1.5" class="flow-line"/>
+                      <line x1="240" y1="2" x2="240" y2="20" stroke="#FF2D9B" stroke-width="1.5" class="flow-line"/>
+                      <line x1="60" y1="2" x2="240" y2="2" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+
+                  <!-- Row 3 — tools -->
+                  <div class="grid grid-cols-3 gap-3">
+                    <div class="node p-3 lift text-center"><p class="text-[12px] font-semibold">CRM</p><p class="text-[10.5px] text-white/45 mt-0.5">Sheets</p></div>
+                    <div class="node p-3 lift text-center"><p class="text-[12px] font-semibold">Payments</p><p class="text-[10.5px] text-white/45 mt-0.5">Stripe</p></div>
+                    <div class="node p-3 lift text-center"><p class="text-[12px] font-semibold">Alerts</p><p class="text-[10.5px] text-white/45 mt-0.5">Telegram</p></div>
+                  </div>
+
+                  <!-- Revenue bar -->
+                  <div class="rounded-2xl p-3.5 flex items-center justify-between" style="background:linear-gradient(100deg, rgba(255,138,61,.16), rgba(255,45,155,.14), rgba(34,211,238,.16)); border:1px solid rgba(255,255,255,.10)">
+                    <span class="text-[12.5px] text-white/70">Follow up → Revenue loop</span>
+                    <span class="text-[12.5px] font-semibold text-brand-gradient">automated</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- bottom hairline -->
+      <div class="absolute bottom-0 inset-x-0 h-px hairline-gradient" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2. PROBLEM -->
+    <!-- ============================================================= -->
+    <section class="section bg-ink-800 relative" aria-labelledby="problem-h">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+          <span class="chip rounded-full px-3 py-1 text-[12px] uppercase tracking-wider text-white/55">The gap</span>
+          <h2 id="problem-h" class="mt-5 font-display font-bold tracking-tightest text-[clamp(1.9rem,4.2vw,3rem)] leading-tight">
+            Most AI content stops at prompts.<br class="hidden sm:block" />
+            <span class="text-brand-gradient">Real operators build systems.</span>
+          </h2>
+          <p class="mt-5 text-lg text-white/60 leading-relaxed">
+            AI gets exponentially more valuable when it is connected to repeatable workflows, your business data, your communication tools, and real customer actions. A clever prompt is a moment. A system is leverage.
+          </p>
+        </div>
+
+        <div class="mt-12 grid md:grid-cols-3 gap-5">
+          <!-- Pain 1 -->
+          <article class="glass rounded-2xl p-6 lift reveal shadow-panel">
+            <div class="h-11 w-11 rounded-xl grid place-content-center" style="background:rgba(255,138,61,.12); border:1px solid rgba(255,138,61,.3)">
+              <svg class="h-5 w-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h10M4 19h7" stroke-linecap="round"/><circle cx="19" cy="14" r="3"/></svg>
+            </div>
+            <h3 class="mt-4 font-display font-semibold text-lg">Scattered AI usage</h3>
+            <p class="mt-2 text-[15px] text-white/55 leading-relaxed">People use ChatGPT, Claude, Gemini, and a dozen tabs manually — with no repeatable process and nothing that compounds.</p>
+          </article>
+          <!-- Pain 2 -->
+          <article class="glass rounded-2xl p-6 lift reveal shadow-panel">
+            <div class="h-11 w-11 rounded-xl grid place-content-center" style="background:rgba(255,45,155,.12); border:1px solid rgba(255,45,155,.3)">
+              <svg class="h-5 w-5 text-magenta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 6 12 13 2 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 6h20v12H2z" /><path d="m9 11-4 4M15 11l4 4" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="mt-4 font-display font-semibold text-lg">Broken follow up</h3>
+            <p class="mt-2 text-[15px] text-white/55 leading-relaxed">Leads come in, but they aren't automatically tracked, tagged, followed up with, or routed. Revenue quietly leaks.</p>
+          </article>
+          <!-- Pain 3 -->
+          <article class="glass rounded-2xl p-6 lift reveal shadow-panel">
+            <div class="h-11 w-11 rounded-xl grid place-content-center" style="background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.3)">
+              <svg class="h-5 w-5 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <h3 class="mt-4 font-display font-semibold text-lg">No operating layer</h3>
+            <p class="mt-2 text-[15px] text-white/55 leading-relaxed">The business has tools — but the tools don't talk to each other or work together as one coordinated system.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 3. FRAMEWORK -->
+    <!-- ============================================================= -->
+    <section id="framework" class="section bg-atmosphere grid-texture relative overflow-hidden scroll-mt-24" aria-labelledby="framework-h">
+      <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+          <span class="chip rounded-full px-3 py-1 text-[12px] uppercase tracking-wider text-white/55">The model</span>
+          <h2 id="framework-h" class="mt-5 font-display font-bold tracking-tightest text-[clamp(1.9rem,4.4vw,3.2rem)] leading-tight">
+            The <span class="text-brand-gradient">AI Operator Framework</span>
+          </h2>
+          <p class="mt-5 text-lg text-white/60 leading-relaxed">
+            Turn scattered tasks into structured systems with three building blocks. Learn the model once, and apply it to almost any part of your business.
+          </p>
+        </div>
+
+        <div class="mt-12 grid lg:grid-cols-3 gap-5">
+          <!-- Workflows -->
+          <article class="relative glass-strong rounded-2xl p-7 lift reveal shadow-glow-gold overflow-hidden">
+            <span class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></span>
+            <span class="font-mono text-xs text-gold/80">01</span>
+            <h3 class="mt-2 font-display font-bold text-2xl">Workflows</h3>
+            <p class="mt-3 text-[15px] text-white/60 leading-relaxed">The repeatable business processes — lead capture, onboarding, content production, invoicing, reporting, fulfillment, and customer support.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="text-[12px] chip rounded-full px-2.5 py-1 text-white/60">Lead capture</span>
+              <span class="text-[12px] chip rounded-full px-2.5 py-1 text-white/60">Onboarding</span>
+              <span class="text-[12px] chip rounded-full px-2.5 py-1 text-white/60">Invoicing</span>
+            </div>
+          </article>
+          <!-- Agents -->
+          <article class="relative glass-strong rounded-2xl p-7 lift reveal shadow-glow-violet overflow-hidden">
+            <span class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-violet/15 blur-2xl" aria-hidden="true"></span>
+            <span class="font-mono text-xs text-violet/80">02</span>
+            <h3 class="mt-2 font-display font-bold text-2xl">Agents</h3>
+            <p class="mt-3 text-[15px] text-white/60 leading-relaxed">The AI reasoning layer that summarizes, classifies, drafts, routes, scores, recommends, and triggers the next step automatically.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="text-[12px] chip rounded-full px-2.5 py-1 text-white/60">Classify</span>
+              <span class="text-[12px] chip rounded-full px-2.5 py-1 text-white/60">Draft</span>
+              <span class="text-[12px] chip rounded-full px-2.5 py-1 text-white/60">Route</span>
+            </div>
+          </article>
+          <!-- Tools -->
+          <article class="relative glass-strong rounded-2xl p-7 lift reveal shadow-glow-cyan overflow-hidden">
+            <span class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-cyan/12 blur-2xl" aria-hidden="true"></span>
+            <span class="font-mono text-xs text-cyan/80">03</span>
+            <h3 class="mt-2 font-display font-bold text-2xl">Tools</h3>
+            <p class="mt-3 text-[15px] text-white/60 leading-relaxed">The connected systems — Google Sheets, Gmail, Stripe, Zapier, Make, Airtable, Telegram, Notion, CRMs, APIs, databases, and dashboards.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="text-[12px] chip rounded-full px-2.5 py-1 text-white/60">Stripe</span>
+              <span class="text-[12px] chip rounded-full px-2.5 py-1 text-white/60">Sheets</span>
+              <span class="text-[12px] chip rounded-full px-2.5 py-1 text-white/60">Telegram</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="mt-10 text-center text-lg sm:text-xl text-white/70 max-w-3xl mx-auto reveal">
+          The goal is not to replace your business.
+          <span class="text-white font-semibold">The goal is to give your business an operating system.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 4. ARTIFACT PREVIEW -->
+    <!-- ============================================================= -->
+    <section id="artifact" class="section bg-ink-800 relative scroll-mt-24" aria-labelledby="artifact-h">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left: real system map asset -->
+          <div class="reveal order-2 lg:order-1">
+            <div class="relative">
+              <div class="absolute -inset-4 -z-10 bg-violet/15 blur-3xl rounded-full opacity-70" aria-hidden="true"></div>
+              <div class="glass-strong rounded-3xl p-2.5 shadow-panel">
+                <img src="assets/system-map.png" alt="AI Operator Framework system map showing Replit, Stripe, Zapier automation hub, Google Sheets CRM, and Telegram dashboard connected into one customer journey." class="rounded-2xl w-full" loading="lazy" />
+              </div>
+              <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 glass rounded-full px-4 py-2 text-[12.5px] text-white/70 whitespace-nowrap shadow-glow-cyan">
+                One operator · one system · complete business
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: what you get -->
+          <div class="reveal order-1 lg:order-2">
+            <span class="chip rounded-full px-3 py-1 text-[12px] uppercase tracking-wider text-white/55">The artifact</span>
+            <h2 id="artifact-h" class="mt-5 font-display font-bold tracking-tightest text-[clamp(1.9rem,4.2vw,3rem)] leading-tight">
+              What you get inside <span class="text-brand-gradient">the artifact</span>
+            </h2>
+
+            <ul class="mt-7 space-y-3" role="list">
+              <li class="flex items-start gap-4 glass rounded-xl p-4 lift">
+                <span class="mt-0.5 h-7 w-7 min-w-7 rounded-lg grid place-content-center text-[13px] font-semibold text-gold" style="background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.3)">01</span>
+                <p class="text-[15px] text-white/75"><span class="font-semibold text-white">AI Operator Framework breakdown</span> — the full model explained simply.</p>
+              </li>
+              <li class="flex items-start gap-4 glass rounded-xl p-4 lift">
+                <span class="mt-0.5 h-7 w-7 min-w-7 rounded-lg grid place-content-center text-[13px] font-semibold text-magenta" style="background:rgba(255,45,155,.12);border:1px solid rgba(255,45,155,.3)">02</span>
+                <p class="text-[15px] text-white/75"><span class="font-semibold text-white">Workflow, Agent, Tool mapping guide</span> — map your business in minutes.</p>
+              </li>
+              <li class="flex items-start gap-4 glass rounded-xl p-4 lift">
+                <span class="mt-0.5 h-7 w-7 min-w-7 rounded-lg grid place-content-center text-[13px] font-semibold text-violet" style="background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.3)">03</span>
+                <p class="text-[15px] text-white/75"><span class="font-semibold text-white">Lead generation system example</span> — a working pattern you can copy.</p>
+              </li>
+              <li class="flex items-start gap-4 glass rounded-xl p-4 lift">
+                <span class="mt-0.5 h-7 w-7 min-w-7 rounded-lg grid place-content-center text-[13px] font-semibold text-cyan" style="background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3)">04</span>
+                <p class="text-[15px] text-white/75"><span class="font-semibold text-white">CRM and automation flow example</span> — how data and triggers connect.</p>
+              </li>
+              <li class="flex items-start gap-4 glass rounded-xl p-4 lift">
+                <span class="mt-0.5 h-7 w-7 min-w-7 rounded-lg grid place-content-center text-[13px] font-semibold text-gold" style="background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.3)">05</span>
+                <p class="text-[15px] text-white/75"><span class="font-semibold text-white">Implementation checklist</span> — build your first AI operating loop, step by step.</p>
+              </li>
+            </ul>
+
+            <a href="#lead-form" class="btn-primary inline-block mt-8 px-7 py-4 text-base">Send me the artifact →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 5. USE CASE -->
+    <!-- ============================================================= -->
+    <section id="use-case" class="section bg-atmosphere grid-texture relative overflow-hidden scroll-mt-24" aria-labelledby="usecase-h">
+      <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+          <span class="chip rounded-full px-3 py-1 text-[12px] uppercase tracking-wider text-white/55">In practice</span>
+          <h2 id="usecase-h" class="mt-5 font-display font-bold tracking-tightest text-[clamp(1.9rem,4.2vw,3rem)] leading-tight">
+            Build your first <span class="text-brand-gradient">revenue-connected AI loop.</span>
+          </h2>
+          <p class="mt-5 text-lg text-white/60 leading-relaxed">
+            One pattern, end to end. This is exactly the flow the artifact walks you through.
+          </p>
+        </div>
+
+        <!-- Flow chain -->
+        <div class="mt-12 reveal">
+          <div class="glass-strong rounded-3xl p-6 sm:p-8 shadow-panel">
+            <ol class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3" role="list">
+              <!-- step generator -->
+              <li class="node rounded-xl p-3.5 text-center lift"><span class="block text-[11px] text-white/40 font-mono">01</span><span class="mt-1 block text-[13px] font-semibold">Video traffic</span></li>
+              <li class="node rounded-xl p-3.5 text-center lift"><span class="block text-[11px] text-white/40 font-mono">02</span><span class="mt-1 block text-[13px] font-semibold">Landing page</span></li>
+              <li class="node rounded-xl p-3.5 text-center lift"><span class="block text-[11px] text-white/40 font-mono">03</span><span class="mt-1 block text-[13px] font-semibold">Lead form</span></li>
+              <li class="node rounded-xl p-3.5 text-center lift"><span class="block text-[11px] text-white/40 font-mono">04</span><span class="mt-1 block text-[13px] font-semibold">Sheets CRM</span></li>
+              <li class="node rounded-xl p-3.5 text-center lift"><span class="block text-[11px] text-white/40 font-mono">05</span><span class="mt-1 block text-[13px] font-semibold">Email follow up</span></li>
+              <li class="node rounded-xl p-3.5 text-center lift"><span class="block text-[11px] text-white/40 font-mono">06</span><span class="mt-1 block text-[13px] font-semibold">Telegram alert</span></li>
+              <li class="node rounded-xl p-3.5 text-center lift"><span class="block text-[11px] text-white/40 font-mono">07</span><span class="mt-1 block text-[13px] font-semibold">Booking</span></li>
+              <li class="node rounded-xl p-3.5 text-center lift" style="border-color:rgba(255,45,155,.4)"><span class="block text-[11px] text-magenta font-mono">08</span><span class="mt-1 block text-[13px] font-semibold text-brand-gradient">Payment</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <p class="mt-8 text-center text-white/55 max-w-2xl mx-auto reveal">
+          The same pattern adapts for creators, consultants, agencies, service businesses, local businesses, education brands, and digital product businesses.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 6. WHO THIS IS FOR -->
+    <!-- ============================================================= -->
+    <section id="who" class="section bg-ink-800 scroll-mt-24" aria-labelledby="who-h">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="max-w-3xl reveal">
+          <span class="chip rounded-full px-3 py-1 text-[12px] uppercase tracking-wider text-white/55">Fit check</span>
+          <h2 id="who-h" class="mt-5 font-display font-bold tracking-tightest text-[clamp(1.9rem,4.2vw,3rem)] leading-tight">
+            This is for you if <span class="text-brand-gradient">you're building.</span>
+          </h2>
+        </div>
+
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="glass rounded-2xl p-6 lift reveal flex items-start gap-4">
+            <span class="text-cyan mt-0.5">▹</span>
+            <p class="text-[15px] text-white/75"><span class="font-semibold text-white">A creator</span> building a faceless content system.</p>
+          </div>
+          <div class="glass rounded-2xl p-6 lift reveal flex items-start gap-4">
+            <span class="text-magenta mt-0.5">▹</span>
+            <p class="text-[15px] text-white/75"><span class="font-semibold text-white">A consultant</span> trying to capture and follow up with leads.</p>
+          </div>
+          <div class="glass rounded-2xl p-6 lift reveal flex items-start gap-4">
+            <span class="text-gold mt-0.5">▹</span>
+            <p class="text-[15px] text-white/75"><span class="font-semibold text-white">A founder</span> building an MVP automation stack.</p>
+          </div>
+          <div class="glass rounded-2xl p-6 lift reveal flex items-start gap-4">
+            <span class="text-violet mt-0.5">▹</span>
+            <p class="text-[15px] text-white/75"><span class="font-semibold text-white">A service business owner</span> tired of manual admin work.</p>
+          </div>
+          <div class="glass rounded-2xl p-6 lift reveal flex items-start gap-4">
+            <span class="text-cyan mt-0.5">▹</span>
+            <p class="text-[15px] text-white/75"><span class="font-semibold text-white">An AI builder</span> turning ideas into real workflows.</p>
+          </div>
+          <div class="glass rounded-2xl p-6 lift reveal flex items-start gap-4">
+            <span class="text-magenta mt-0.5">▹</span>
+            <p class="text-[15px] text-white/75"><span class="font-semibold text-white">An operator</span> who wants dashboards, alerts, CRMs, and automation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 7. LEAD CAPTURE -->
+    <!-- ============================================================= -->
+    <section id="lead-form" class="section bg-atmosphere grid-texture relative overflow-hidden scroll-mt-24" aria-labelledby="form-h">
+      <div class="relative z-10 mx-auto max-w-3xl px-5 sm:px-8">
+        <div class="text-center reveal">
+          <span class="chip rounded-full px-3 py-1 text-[12px] uppercase tracking-wider text-white/55">Your download</span>
+          <h2 id="form-h" class="mt-5 font-display font-bold tracking-tightest text-[clamp(2rem,4.6vw,3.2rem)] leading-tight">
+            Get the <span class="text-brand-gradient">AI Operator Framework</span>
+          </h2>
+          <p class="mt-4 text-lg text-white/60 leading-relaxed max-w-xl mx-auto">
+            Enter your details and I'll send you the artifact plus practical follow-up resources on building AI-powered operating systems.
+          </p>
+        </div>
+
+        <!-- Card -->
+        <div class="mt-10 relative reveal">
+          <div class="absolute -inset-3 -z-10 opacity-70" aria-hidden="true">
+            <div class="absolute left-10 top-0 h-40 w-40 rounded-full bg-magenta/15 blur-3xl"></div>
+            <div class="absolute right-8 bottom-0 h-44 w-44 rounded-full bg-cyan/15 blur-3xl"></div>
+          </div>
+
+          <div class="glass-strong rounded-3xl p-6 sm:p-9 shadow-panel">
+
+            <!-- ===== FORM ===== -->
+            <form id="leadForm" novalidate class="space-y-6">
+              <!-- Required group -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="firstName" class="lbl block mb-1.5">First name <span class="req">*</span></label>
+                  <input id="firstName" name="firstName" type="text" autocomplete="given-name" required class="field" placeholder="Jordan" />
+                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta"></p>
+                </div>
+                <div>
+                  <label for="lastName" class="lbl block mb-1.5">Last name <span class="req">*</span></label>
+                  <input id="lastName" name="lastName" type="text" autocomplete="family-name" required class="field" placeholder="Rivera" />
+                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="email" class="lbl block mb-1.5">Email address <span class="req">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required class="field" placeholder="you@company.com" />
+                <p class="err hidden mt-1.5 text-[12.5px] text-magenta"></p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="role" class="lbl block mb-1.5">Primary role or business type <span class="req">*</span></label>
+                  <select id="role" name="role" required class="field">
+                    <option value="" disabled selected hidden>Select one…</option>
+                    <option>Founder</option>
+                    <option>Creator</option>
+                    <option>Consultant</option>
+                    <option>Service Business Owner</option>
+                    <option>Agency Owner</option>
+                    <option>Operator</option>
+                    <option>Student</option>
+                    <option>Other</option>
+                  </select>
+                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta"></p>
+                </div>
+                <div>
+                  <label for="bottleneck" class="lbl block mb-1.5">Biggest operations bottleneck <span class="req">*</span></label>
+                  <select id="bottleneck" name="bottleneck" required class="field">
+                    <option value="" disabled selected hidden>Select one…</option>
+                    <option>Lead capture</option>
+                    <option>Follow up</option>
+                    <option>CRM organization</option>
+                    <option>Content production</option>
+                    <option>Client onboarding</option>
+                    <option>Payment workflows</option>
+                    <option>Reporting and dashboards</option>
+                    <option>Customer support</option>
+                    <option>I am not sure yet</option>
+                  </select>
+                  <p class="err hidden mt-1.5 text-[12.5px] text-magenta"></p>
+                </div>
+              </div>
+
+              <!-- Optional divider -->
+              <div class="flex items-center gap-3 pt-1">
+                <span class="h-px flex-1 bg-white/10"></span>
+                <span class="text-[11.5px] uppercase tracking-wider text-white/35">Optional · helps me tailor it</span>
+                <span class="h-px flex-1 bg-white/10"></span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="company" class="lbl block mb-1.5">Company or project name</label>
+                  <input id="company" name="company" type="text" autocomplete="organization" class="field" placeholder="Optional" />
+                </div>
+                <div>
+                  <label for="website" class="lbl block mb-1.5">Website or social link</label>
+                  <input id="website" name="website" type="url" autocomplete="url" class="field" placeholder="https:// or @handle" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="phone" class="lbl block mb-1.5">Phone number</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" class="field" placeholder="Optional" />
+                </div>
+                <div>
+                  <label for="timeline" class="lbl block mb-1.5">Timeline</label>
+                  <select id="timeline" name="timeline" class="field">
+                    <option value="" disabled selected hidden>When are you building?</option>
+                    <option>Immediately</option>
+                    <option>This month</option>
+                    <option>This quarter</option>
+                    <option>Just researching</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="automationGoal" class="lbl block mb-1.5">What do you want to automate first?</label>
+                <textarea id="automationGoal" name="automationGoal" rows="2" class="field resize-none" placeholder="e.g. Capture leads from my YouTube link and follow up automatically"></textarea>
+              </div>
+
+              <!-- Consent -->
+              <div class="flex items-start gap-3 pt-1">
+                <input id="consent" name="consent" type="checkbox" required class="check" />
+                <label for="consent" class="text-[13.5px] text-white/65 leading-relaxed">
+                  I agree to receive the AI Operator Framework artifact and helpful follow-up resources by email. <span class="req">*</span>
+                </label>
+              </div>
+              <p class="err hidden -mt-3 text-[12.5px] text-magenta" data-for="consent"></p>
+
+              <!-- Submit -->
+              <button type="submit" id="submitBtn" class="btn-primary w-full py-4 text-base flex items-center justify-center gap-2">
+                <span class="btn-label">Send me the Framework</span>
+                <svg class="btn-spinner hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity=".25"/><path d="M22 12a10 10 0 0 1-10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+              </button>
+
+              <p class="text-center text-[12px] text-white/40 flex items-center justify-center gap-1.5">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                Your details are never sold. Unsubscribe anytime.
+              </p>
+            </form>
+
+            <!-- ===== SUCCESS STATE ===== -->
+            <div id="successState" class="hidden text-center py-6" role="status" aria-live="polite">
+              <div class="mx-auto h-16 w-16 rounded-2xl grid place-content-center shadow-glow-cyan" style="background:linear-gradient(135deg, rgba(34,211,238,.18), rgba(139,92,246,.18)); border:1px solid rgba(34,211,238,.4)">
+                <svg class="h-8 w-8 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 class="mt-5 font-display font-bold text-2xl">Your framework request was received.</h3>
+              <p class="mt-3 text-white/60 leading-relaxed max-w-md mx-auto">
+                Check your email for the artifact and next steps. While you're here — start with one workflow, add one agent, connect one tool.
+              </p>
+              <a href="#framework" class="btn-ghost inline-block mt-6 px-6 py-3 text-sm">Revisit the framework</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 8. TRUST / FOUNDER -->
+    <!-- ============================================================= -->
+    <section class="section bg-ink-800" aria-labelledby="founder-h">
+      <div class="mx-auto max-w-4xl px-5 sm:px-8">
+        <div class="glass-strong rounded-3xl p-8 sm:p-10 shadow-panel reveal flex flex-col sm:flex-row items-start gap-7">
+          <img src="assets/logo.jpg" alt="ArtIntelNow logo" class="h-20 w-20 rounded-2xl ring-1 ring-white/10 object-cover shadow-glow-violet" />
+          <div>
+            <span class="chip rounded-full px-3 py-1 text-[12px] uppercase tracking-wider text-white/55">Who built this</span>
+            <h2 id="founder-h" class="mt-4 font-display font-bold text-2xl sm:text-3xl tracking-tightest">Built by Malcolm Frank</h2>
+            <p class="mt-3 text-[15.5px] text-white/65 leading-relaxed">
+              AI Systems Architect and automation builder focused on practical AI operating systems — workflow automation, CRM architecture, lead systems, and revenue-connected implementation. The frameworks I publish are the same ones built to run real businesses, not demos.
+            </p>
+            <p class="mt-4 text-sm text-white/40">ArtIntelNow — <span class="text-white/60">Create. Inspire. Evolve.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 9. FINAL CTA -->
+    <!-- ============================================================= -->
+    <section class="section bg-atmosphere grid-texture relative overflow-hidden text-center" aria-labelledby="final-h">
+      <div class="relative z-10 mx-auto max-w-3xl px-5 sm:px-8 reveal">
+        <h2 id="final-h" class="font-display font-bold tracking-tightest text-[clamp(2rem,5vw,3.4rem)] leading-[1.05]">
+          AI gets powerful when it<br class="hidden sm:block" /> becomes <span class="text-brand-gradient">operational.</span>
+        </h2>
+        <a href="#lead-form" class="btn-primary inline-block mt-8 px-9 py-4 text-base">Get the Framework →</a>
+        <p class="mt-6 text-white/55">Start with one workflow. Add one agent. Connect one tool. Build from there.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================= -->
+  <!-- FOOTER -->
+  <!-- ============================================================= -->
+  <footer class="border-t border-white/8 bg-ink-900">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-5">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.jpg" alt="" class="h-8 w-8 rounded-lg ring-1 ring-white/10 object-cover" />
+        <div class="leading-tight">
+          <p class="font-display font-semibold text-sm">ArtIntelNow</p>
+          <p class="text-[11px] text-white/40">Artificial Intelligence Now</p>
+        </div>
+      </div>
+      <p class="text-[12.5px] text-white/40 text-center">© <span id="year"></span> ArtIntelNow · AI Operator Framework. All rights reserved.</p>
+      <a href="#lead-form" class="text-[13px] text-white/60 hover:text-white transition-colors link-underline">Get the Framework →</a>
+    </div>
+  </footer>
+
+  <!-- ============================================================= -->
+  <!-- SCRIPT -->
+  <!-- ============================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---- Footer year ----
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // ---- Scroll reveal (IntersectionObserver) ----
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reveals = document.querySelectorAll('.reveal');
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      }
+
+      // =========================================================
+      // LEAD FORM
+      // =========================================================
+      // ⚠️ Replace this placeholder with your real endpoint to go live.
+      //    Works with: Zapier webhook, Google Apps Script webhook, Formspree,
+      //    Netlify Forms, a custom API route, or a CRM webhook.
+      //    Example (Zapier): 'https://hooks.zapier.com/hooks/catch/xxx/yyy/'
+      var FORM_ENDPOINT = 'FORM_ENDPOINT_HERE';
+
+      var form = document.getElementById('leadForm');
+      var successState = document.getElementById('successState');
+      var submitBtn = document.getElementById('submitBtn');
+      var btnLabel = submitBtn.querySelector('.btn-label');
+      var btnSpinner = submitBtn.querySelector('.btn-spinner');
+
+      function showError(input, message) {
+        var err;
+        if (input.id === 'consent') {
+          err = document.querySelector('.err[data-for="consent"]');
+        } else {
+          err = input.parentElement.querySelector('.err');
+        }
+        if (err) { err.textContent = message; err.classList.remove('hidden'); }
+        input.setAttribute('aria-invalid', 'true');
+      }
+      function clearError(input) {
+        var err;
+        if (input.id === 'consent') {
+          err = document.querySelector('.err[data-for="consent"]');
+        } else {
+          err = input.parentElement.querySelector('.err');
+        }
+        if (err) { err.classList.add('hidden'); err.textContent = ''; }
+        input.removeAttribute('aria-invalid');
+      }
+
+      function validate() {
+        var ok = true;
+        var firstInvalid = null;
+
+        // Required text/select fields
+        ['firstName', 'lastName', 'role', 'bottleneck'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el.value.trim()) { showError(el, 'This field is required.'); ok = false; firstInvalid = firstInvalid || el; }
+          else clearError(el);
+        });
+
+        // Email
+        var email = document.getElementById('email');
+        var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email.value.trim()) { showError(email, 'Email address is required.'); ok = false; firstInvalid = firstInvalid || email; }
+        else if (!emailRe.test(email.value.trim())) { showError(email, 'Please enter a valid email address.'); ok = false; firstInvalid = firstInvalid || email; }
+        else clearError(email);
+
+        // Consent
+        var consent = document.getElementById('consent');
+        if (!consent.checked) { showError(consent, 'Please confirm so I can send you the artifact.'); ok = false; firstInvalid = firstInvalid || consent; }
+        else clearError(consent);
+
+        if (firstInvalid) { firstInvalid.focus(); }
+        return ok;
+      }
+
+      // Clear errors as the user fixes fields
+      form.addEventListener('input', function (e) {
+        if (e.target.matches('input, select, textarea')) clearError(e.target);
+      });
+      form.addEventListener('change', function (e) {
+        if (e.target.id === 'consent' && e.target.checked) clearError(e.target);
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault(); // prevent default for now — see FORM_ENDPOINT above
+        if (!validate()) return;
+
+        // ---- Build the lead payload ----
+        var payload = {
+          firstName: document.getElementById('firstName').value.trim(),
+          lastName: document.getElementById('lastName').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          role: document.getElementById('role').value,
+          bottleneck: document.getElementById('bottleneck').value,
+          company: document.getElementById('company').value.trim(),
+          website: document.getElementById('website').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          automationGoal: document.getElementById('automationGoal').value.trim(),
+          timeline: document.getElementById('timeline').value,
+          consent: document.getElementById('consent').checked,
+          source: 'youtube_ai_operator_framework_video',
+          submittedAt: new Date().toISOString()
+        };
+
+        // DEV ONLY — remove or disable this console log in production.
+        console.log('[Lead payload]', payload);
+
+        submitBtn.disabled = true;
+        btnLabel.textContent = 'Sending…';
+        btnSpinner.classList.remove('hidden');
+
+        function showSuccess() {
+          form.classList.add('hidden');
+          successState.classList.remove('hidden');
+          successState.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        }
+
+        // If no endpoint configured yet, simulate success so the UX is testable.
+        if (!FORM_ENDPOINT || FORM_ENDPOINT === 'FORM_ENDPOINT_HERE') {
+          setTimeout(showSuccess, 650);
+          return;
+        }
+
+        // ---- Real submission ----
+        fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Request failed: ' + res.status);
+          showSuccess();
+        })
+        .catch(function (err) {
+          console.error('[Lead submit error]', err);
+          submitBtn.disabled = false;
+          btnLabel.textContent = 'Send me the Framework';
+          btnSpinner.classList.add('hidden');
+          var email = document.getElementById('email');
+          showError(email, 'Something went wrong. Please try again in a moment.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

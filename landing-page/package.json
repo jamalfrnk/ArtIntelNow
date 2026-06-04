@@ -1,0 +1,15 @@
+{
+  "name": "ai-operator-framework-landing",
+  "version": "1.0.0",
+  "description": "Lead generation landing page for the AI Operator Framework (ArtIntelNow).",
+  "type": "module",
+  "main": "serve.mjs",
+  "scripts": {
+    "start": "node serve.mjs",
+    "dev": "node serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
