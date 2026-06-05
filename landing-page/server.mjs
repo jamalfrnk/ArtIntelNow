@@ -5,11 +5,12 @@
  *   PORT                  — port to bind (Replit injects this automatically)
  *   ADMIN_LEADS_PASSWORD  — password for /admin/leads  (HTTP Basic Auth)
  *   IP_HASH_SALT          — random secret used when hashing visitor IPs
- *                           Generate one with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+ *                           Generate one: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
  */
 
 import express from 'express';
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import Database from 'better-sqlite3';
+import { existsSync, mkdirSync } from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -33,37 +34,61 @@ function requireEnv(name) {
 const ADMIN_PASSWORD = requireEnv('ADMIN_LEADS_PASSWORD');
 const IP_HASH_SALT   = requireEnv('IP_HASH_SALT');
 
-// ── Lead storage (JSON file) ───────────────────────────────────────────────────
-const DATA_DIR   = join(__dirname, 'data');
-const LEADS_FILE = join(DATA_DIR, 'leads.json');
+// ── SQLite database ────────────────────────────────────────────────────────────
+const DATA_DIR = join(__dirname, 'data');
+if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true });
 
-if (!existsSync(DATA_DIR))   mkdirSync(DATA_DIR, { recursive: true });
-if (!existsSync(LEADS_FILE)) writeFileSync(LEADS_FILE, '[]', 'utf8');
+const db = new Database(join(DATA_DIR, 'leads.db'));
+db.pragma('journal_mode = WAL'); // better concurrent read performance
 
-function readLeads() {
-  try { return JSON.parse(readFileSync(LEADS_FILE, 'utf8')); }
-  catch { return []; }
-}
-
-function appendLead(lead) {
-  const leads = readLeads();
-  leads.push(lead);
-  writeFileSync(LEADS_FILE, JSON.stringify(leads, null, 2), 'utf8');
-}
-
-// Silent 200 for duplicates — do not reveal which emails are registered.
-function isDuplicateWithin24h(email) {
-  const cutoff = Date.now() - 24 * 60 * 60 * 1000;
-  return readLeads().some(
-    l => l.email.toLowerCase() === email.toLowerCase() &&
-         new Date(l.createdAt).getTime() > cutoff
+db.exec(`
+  CREATE TABLE IF NOT EXISTS leads (
+    id                TEXT PRIMARY KEY,
+    firstName         TEXT NOT NULL,
+    lastName          TEXT NOT NULL,
+    email             TEXT NOT NULL,
+    phone             TEXT,
+    businessName      TEXT,
+    painPoint         TEXT NOT NULL,
+    consentAccepted   INTEGER NOT NULL DEFAULT 1,
+    sourcePage        TEXT,
+    pdfLibraryUnlocked INTEGER NOT NULL DEFAULT 1,
+    createdAt         TEXT NOT NULL,
+    userAgent         TEXT,
+    ipHash            TEXT
   );
+`);
+
+// Prepared statements — compiled once, reused for every request.
+const stmtInsert = db.prepare(`
+  INSERT INTO leads
+    (id, firstName, lastName, email, phone, businessName, painPoint,
+     consentAccepted, sourcePage, pdfLibraryUnlocked, createdAt, userAgent, ipHash)
+  VALUES
+    (@id, @firstName, @lastName, @email, @phone, @businessName, @painPoint,
+     @consentAccepted, @sourcePage, @pdfLibraryUnlocked, @createdAt, @userAgent, @ipHash)
+`);
+
+const stmtDuplicate = db.prepare(`
+  SELECT 1 FROM leads
+  WHERE lower(email) = lower(@email) AND createdAt >= @cutoff
+  LIMIT 1
+`);
+
+const stmtAll     = db.prepare('SELECT * FROM leads ORDER BY createdAt DESC');
+const stmtCount   = db.prepare('SELECT COUNT(*) AS n FROM leads');
+const stmtLast24h = db.prepare("SELECT COUNT(*) AS n FROM leads WHERE createdAt >= datetime('now','-1 day')");
+const stmtLast7d  = db.prepare("SELECT COUNT(*) AS n FROM leads WHERE createdAt >= datetime('now','-7 days')");
+
+function isDuplicateWithin24h(email) {
+  const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  return !!stmtDuplicate.get({ email, cutoff });
 }
 
 // ── Rate limiting (in-memory; resets on server restart) ───────────────────────
 const rateLimitMap   = new Map();
-const RATE_WINDOW_MS = 15 * 60 * 1000; // 15-min window
-const RATE_MAX       = 5;              // max submissions per window per IP
+const RATE_WINDOW_MS = 15 * 60 * 1000;
+const RATE_MAX       = 5;
 
 function checkRateLimit(ip) {
   const now  = Date.now();
@@ -75,7 +100,6 @@ function checkRateLimit(ip) {
 }
 
 // ── Validation ─────────────────────────────────────────────────────────────────
-// Letters + spaces + apostrophes + hyphens — covers O'Neal, Smith-Jones, etc.
 const NAME_RE  = /^[A-Za-zÀ-ÖØ-öø-ÿ\s'\-]+$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[\d\s()+\-]+$/;
@@ -122,31 +146,22 @@ function validateBody(body) {
   return { errors, data: { firstName, lastName, email, phone, businessName, painPoint, consentAccepted } };
 }
 
-// Hash visitor IP with the env-controlled salt — not reversible without the secret.
 function hashIp(ip) {
   return createHash('sha256').update(ip + IP_HASH_SALT).digest('hex').slice(0, 16);
 }
 
-// HTML-escape for admin view output.
 function esc(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-// ── Origin / Referer guard ─────────────────────────────────────────────────────
-// Blocks cross-origin POST /api/leads if the browser sends an Origin header
-// that does not match this server's own host (stops third-party form spam).
-// Requests with no Origin header (curl, health checks, server-to-server) are
-// allowed so local testing and the /health endpoint keep working.
+// ── Origin guard ───────────────────────────────────────────────────────────────
 function isOriginAllowed(req) {
   const origin = (req.headers.origin || '').trim();
-  if (!origin) return true; // no Origin header — allow
-  try {
-    return new URL(origin).host === req.headers.host;
-  } catch {
-    return false; // malformed Origin value — reject
-  }
+  if (!origin) return true;
+  try { return new URL(origin).host === req.headers.host; }
+  catch { return false; }
 }
 
 // ── Express app ────────────────────────────────────────────────────────────────
@@ -155,16 +170,10 @@ app.set('trust proxy', 1);
 app.use(express.json({ limit: '24kb' }));
 app.use(express.urlencoded({ extended: true, limit: '24kb' }));
 
-// ── Block /data before any static middleware ───────────────────────────────────
-// Prevents direct HTTP access to data/leads.json even if static serving is
-// ever widened accidentally.
-app.use('/data', (_req, res) => {
-  res.status(403).json({ error: 'Forbidden' });
-});
+// Block /data before any static middleware
+app.use('/data', (_req, res) => res.status(403).json({ error: 'Forbidden' }));
 
-// ── Targeted static file serving ───────────────────────────────────────────────
-// Does NOT serve __dirname wholesale — only the three explicit paths below.
-// index: false prevents Express from auto-serving directory listings.
+// Targeted static routes only — never serves __dirname wholesale
 app.get('/', (_req, res) => res.sendFile(join(__dirname, 'index.html')));
 app.use('/assets', express.static(join(__dirname, 'assets'), { index: false }));
 app.use('/public', express.static(join(__dirname, 'public'), { index: false }));
@@ -174,8 +183,9 @@ app.get('/health', (_req, res) => {
   res.json({
     status:    'ok',
     server:    'server.mjs',
+    db:        'sqlite (better-sqlite3)',
     port:      PORT,
-    leadCount: readLeads().length,
+    leadCount: stmtCount.get().n,
     ts:        new Date().toISOString(),
   });
 });
@@ -211,18 +221,18 @@ app.post('/api/leads', (req, res) => {
     phone:              data.phone        || null,
     businessName:       data.businessName || null,
     painPoint:          data.painPoint,
-    consentAccepted:    true,
+    consentAccepted:    1,
     sourcePage:         'ai_operator_framework_landing',
-    pdfLibraryUnlocked: true,
+    pdfLibraryUnlocked: 1,
     createdAt:          new Date().toISOString(),
     userAgent:          String(req.headers['user-agent'] || '').slice(0, 200),
     ipHash:             hashIp(ip),
   };
 
   try {
-    appendLead(lead);
+    stmtInsert.run(lead);
   } catch (err) {
-    console.error('[leads] write error:', err.message);
+    console.error('[leads] db error:', err.message);
     return res.status(500).json({ error: 'Unable to save your information. Please try again.' });
   }
 
@@ -245,12 +255,12 @@ function adminAuth(req, res, next) {
 
 // ── GET /admin/leads ───────────────────────────────────────────────────────────
 app.get('/admin/leads', adminAuth, (_req, res) => {
-  const leads   = readLeads();
-  const now     = Date.now();
-  const last24h = leads.filter(l => now - new Date(l.createdAt).getTime() < 86_400_000).length;
-  const last7d  = leads.filter(l => now - new Date(l.createdAt).getTime() < 7 * 86_400_000).length;
+  const leads  = stmtAll.all();
+  const total  = stmtCount.get().n;
+  const last24h= stmtLast24h.get().n;
+  const last7d = stmtLast7d.get().n;
 
-  const rows = leads.slice().reverse().map(l => `
+  const rows = leads.map(l => `
     <tr>
       <td>${esc(l.firstName)} ${esc(l.lastName)}</td>
       <td class="email">${esc(l.email)}</td>
@@ -287,13 +297,14 @@ app.get('/admin/leads', adminAuth, (_req, res) => {
     td.email{color:#22d3ee}
     td.pain{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .empty{text-align:center;color:#333647;padding:56px;font-size:15px}
+    .db-badge{display:inline-block;background:#1a2a1a;border:1px solid #2a4a2a;color:#5a9a5a;padding:2px 8px;border-radius:4px;font-size:11px;margin-left:10px;vertical-align:middle}
   </style>
 </head>
 <body>
-  <h1>ArtIntelNow — Lead Manager</h1>
+  <h1>ArtIntelNow — Lead Manager <span class="db-badge">SQLite</span></h1>
   <p class="sub">AI Operator Framework · Protected admin view</p>
   <div class="stats">
-    <div class="stat"><div class="stat-n">${leads.length}</div><div class="stat-l">Total leads</div></div>
+    <div class="stat"><div class="stat-n">${total}</div><div class="stat-l">Total leads</div></div>
     <div class="stat"><div class="stat-n">${last24h}</div><div class="stat-l">Last 24 h</div></div>
     <div class="stat"><div class="stat-n">${last7d}</div><div class="stat-l">Last 7 days</div></div>
   </div>
@@ -318,7 +329,7 @@ app.get('/admin/leads', adminAuth, (_req, res) => {
 
 // ── GET /admin/leads/export.csv ────────────────────────────────────────────────
 app.get('/admin/leads/export.csv', adminAuth, (_req, res) => {
-  const leads = readLeads();
+  const leads = stmtAll.all();
   const COLS  = ['id','firstName','lastName','email','phone','businessName',
                  'painPoint','consentAccepted','sourcePage','pdfLibraryUnlocked','createdAt'];
   const rows  = leads.map(l =>
@@ -332,6 +343,7 @@ app.get('/admin/leads/export.csv', adminAuth, (_req, res) => {
 // ── Start ──────────────────────────────────────────────────────────────────────
 app.listen(PORT, HOST, () => {
   console.log(`\nArtIntelNow · server.mjs running at http://localhost:${PORT}`);
+  console.log(`Database:     SQLite → data/leads.db`);
   console.log(`Health check: http://localhost:${PORT}/health`);
   console.log(`Admin view:   http://localhost:${PORT}/admin/leads`);
 });

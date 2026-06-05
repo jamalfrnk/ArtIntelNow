@@ -3,3 +3,6 @@ node_modules/
 .DS_Store
 # Lead data lives on the server filesystem, not in git
 data/leads.json
+data/leads.db
+data/leads.db-shm
+data/leads.db-wal
